@@ -46,6 +46,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            position: relative;
         }
 
         .logo {
@@ -944,12 +945,175 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #606060;
         }
+
+        /* Mobile Menu Button */
+        .mobile-menu-button {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 2000;
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu-button:hover {
+            background-color: #282828;
+        }
+
+        .sidebar-close-button {
+            display: none;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .sidebar-close-button:hover {
+            color: #ffffff;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-button {
+                display: flex;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .sidebar-close-button {
+                display: block;
+            }
+
+            .container {
+                height: calc(100vh - 90px);
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                margin-bottom: 24px;
+                padding-left: 56px; /* Space for menu button */
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 16px;
+            }
+
+            .player-bar {
+                padding: 0 12px;
+            }
+
+            .player-left {
+                width: 25%;
+            }
+
+            .player-center {
+                width: 50%;
+            }
+
+            .player-right {
+                width: 25%;
+            }
+
+            .current-song-image {
+                width: 48px;
+                height: 48px;
+            }
+
+            .timer-display {
+                font-size: 48px;
+                min-width: 160px;
+            }
+
+            .pomodoro-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .pomodoro-timer {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .genre-cards {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .exclusive-playlists {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .ambient-buttons {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-button" onclick="toggleSidebar()">☰</button>
+    
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+    
     <div class="container">
         <!-- Sidebar -->
         <div class="sidebar">
+            <button class="sidebar-close-button" onclick="closeSidebar()">&times;</button>
             <div class="logo">
                 <span>♫</span> Spotify Student
                 <div class="student-badge" id="student-badge">
@@ -1184,16 +1348,16 @@
 
     <!-- Ambient Sound Elements -->
     <audio id="rain-audio" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/07/04/audio_659c527f91.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73220.mp3" type="audio/mpeg">
     </audio>
     <audio id="library-audio" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/03/09/audio_c8c8a734de.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2021/08/09/audio_883015694c.mp3" type="audio/mpeg">
     </audio>
     <audio id="cafe-audio" loop preload="auto">
         <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3" type="audio/mpeg">
     </audio>
     <audio id="fire-audio" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/01/26/audio_1290fb2707.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c2b0b18f8e.mp3" type="audio/mpeg">
     </audio>
 
     <script>
@@ -1321,7 +1485,8 @@
 
         // Play song
         function playSong(songId) {
-            const song = songs.find(s => s.id === songId);
+            // Search in both original songs and filtered songs (includes exclusive playlists)
+            const song = filteredSongs.find(s => s.id === songId) || songs.find(s => s.id === songId);
             if (song) {
                 currentSong = song;
                 currentSongIndex = filteredSongs.findIndex(s => s.id === songId);
@@ -1737,6 +1902,11 @@
             // Hide playlists and pomodoro temporarily
             document.getElementById('playlists').style.display = 'none';
             document.getElementById('pomodoro-section').style.display = 'none';
+            
+            // Auto-play first song from the exclusive playlist
+            if (selectedSongs.length > 0) {
+                playSong(selectedSongs[0].id);
+            }
         }
 
         // Ambient Sound Functions
@@ -1761,14 +1931,31 @@
             } else {
                 // Turn on
                 audioElements[type].volume = 0.3; // Set reasonable volume
-                audioElements[type].play().catch(e => {
+                audioElements[type].play().then(() => {
+                    activeAmbientSounds[type] = true;
+                    buttonElement.classList.add('active');
+                    statusElement.textContent = 'Activado';
+                }).catch(e => {
                     console.log('Audio play failed:', e);
-                    alert('No se pudo reproducir el sonido ambiental. Esto puede ser debido a restricciones del navegador.');
+                    // Silently fail - don't show error message to user
+                    buttonElement.classList.remove('active');
+                    statusElement.textContent = 'Error';
+                    setTimeout(() => {
+                        statusElement.textContent = 'Desactivado';
+                    }, 2000);
                 });
-                activeAmbientSounds[type] = true;
-                buttonElement.classList.add('active');
-                statusElement.textContent = 'Activado';
             }
+        }
+
+        // Mobile Sidebar Functions
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        function closeSidebar() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
         }
 
         // Initialize on load
