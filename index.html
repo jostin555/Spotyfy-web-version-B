@@ -209,6 +209,7 @@
             font-size: 14px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
+            line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -653,6 +654,173 @@
             display: flex;
         }
 
+        /* Exclusive Playlists Section */
+        .exclusive-section {
+            background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .exclusive-section.visible {
+            display: block;
+        }
+
+        .exclusive-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .exclusive-icon {
+            font-size: 32px;
+        }
+
+        .exclusive-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .exclusive-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .exclusive-playlists {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .exclusive-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .exclusive-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .exclusive-card-emoji {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .exclusive-card-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .exclusive-card-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+        }
+
+        /* Ambient Sounds Panel */
+        .ambient-panel {
+            background: linear-gradient(135deg, #1DB954 0%, #191414 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .ambient-panel.visible {
+            display: block;
+        }
+
+        .ambient-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .ambient-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .ambient-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .ambient-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .ambient-button {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ambient-button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .ambient-button.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: #ffffff;
+        }
+
+        .ambient-button-emoji {
+            font-size: 36px;
+        }
+
+        .ambient-button-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .ambient-button-status {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .locked-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 24px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .lock-icon {
+            font-size: 24px;
+        }
+
+        .locked-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
         /* Category badge */
         .category-badge {
             display: inline-block;
@@ -859,6 +1027,68 @@
                 </div>
             </div>
 
+            <!-- Exclusive Playlists Section -->
+            <div class="exclusive-section" id="exclusive-section">
+                <div class="exclusive-header">
+                    <span class="exclusive-icon">🎓</span>
+                    <div class="exclusive-title">Playlists Exclusivas de Concentración</div>
+                </div>
+                <div class="exclusive-subtitle">Contenido premium disponible solo para estudiantes verificados</div>
+                <div class="exclusive-playlists">
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('lofi')">
+                        <div class="exclusive-card-emoji">📚</div>
+                        <div class="exclusive-card-title">Lo-Fi para Exámenes</div>
+                        <div class="exclusive-card-description">Beats relajantes para sesiones de estudio intensas</div>
+                    </div>
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('binaural')">
+                        <div class="exclusive-card-emoji">🧠</div>
+                        <div class="exclusive-card-title">Frecuencias Binaurales</div>
+                        <div class="exclusive-card-description">Ondas alfa para mejorar la concentración</div>
+                    </div>
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('whitenoise')">
+                        <div class="exclusive-card-emoji">🌊</div>
+                        <div class="exclusive-card-title">Ruido Blanco</div>
+                        <div class="exclusive-card-description">Sonido neutral para bloquear distracciones</div>
+                    </div>
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('nature')">
+                        <div class="exclusive-card-emoji">🌲</div>
+                        <div class="exclusive-card-title">Sonidos Naturaleza</div>
+                        <div class="exclusive-card-description">Ambiente natural para relajación profunda</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ambient Sounds Panel -->
+            <div class="ambient-panel" id="ambient-panel">
+                <div class="ambient-header">
+                    <span class="exclusive-icon">🎧</span>
+                    <div class="ambient-title">Panel de Sonidos de Ambientación</div>
+                </div>
+                <div class="ambient-subtitle">Crea el ambiente perfecto para tu estudio</div>
+                <div class="ambient-buttons">
+                    <div class="ambient-button" id="rain-button" onclick="toggleAmbientSound('rain')">
+                        <div class="ambient-button-emoji">🌧️</div>
+                        <div class="ambient-button-label">Lluvia</div>
+                        <div class="ambient-button-status">Desactivado</div>
+                    </div>
+                    <div class="ambient-button" id="library-button" onclick="toggleAmbientSound('library')">
+                        <div class="ambient-button-emoji">📖</div>
+                        <div class="ambient-button-label">Biblioteca</div>
+                        <div class="ambient-button-status">Desactivado</div>
+                    </div>
+                    <div class="ambient-button" id="cafe-button" onclick="toggleAmbientSound('cafe')">
+                        <div class="ambient-button-emoji">☕</div>
+                        <div class="ambient-button-label">Cafetería</div>
+                        <div class="ambient-button-status">Desactivado</div>
+                    </div>
+                    <div class="ambient-button" id="fire-button" onclick="toggleAmbientSound('fire')">
+                        <div class="ambient-button-emoji">🔥</div>
+                        <div class="ambient-button-label">Chimenea</div>
+                        <div class="ambient-button-status">Desactivado</div>
+                    </div>
+                </div>
+            </div>
+
             <h2 class="section-title">Listas de reproducción</h2>
             <div class="cards-grid" id="playlists">
                 <!-- Playlists will be generated by JavaScript -->
@@ -952,6 +1182,20 @@
     <!-- Audio Element -->
     <audio id="audio-player" preload="metadata"></audio>
 
+    <!-- Ambient Sound Elements -->
+    <audio id="rain-audio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/07/04/audio_659c527f91.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="library-audio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/09/audio_c8c8a734de.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="cafe-audio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="fire-audio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/26/audio_1290fb2707.mp3" type="audio/mpeg">
+    </audio>
+
     <script>
         // Sample data
         const playlists = [
@@ -991,6 +1235,12 @@
         let filteredSongs = [...songs];
         let favoriteSongs = new Set();
         let isStudentVerified = false;
+        let activeAmbientSounds = {
+            rain: false,
+            library: false,
+            cafe: false,
+            fire: false
+        };
 
         // Pomodoro State
         let timerInterval = null;
@@ -1223,6 +1473,13 @@
                 sectionTitle.textContent = 'Inicio';
                 document.getElementById('playlists').style.display = 'grid';
                 document.getElementById('pomodoro-section').style.display = 'flex';
+                
+                // Show exclusive sections if verified
+                if (isStudentVerified) {
+                    document.getElementById('exclusive-section').classList.add('visible');
+                    document.getElementById('ambient-panel').classList.add('visible');
+                }
+                
                 document.querySelector('.section-title').style.display = 'block';
                 renderSongs(filteredSongs);
             } else if (section === 'search') {
@@ -1425,10 +1682,14 @@
             document.getElementById('verified-badge').classList.add('visible');
             document.getElementById('verify-button').style.display = 'none';
             
+            // Unlock exclusive content
+            document.getElementById('exclusive-section').classList.add('visible');
+            document.getElementById('ambient-panel').classList.add('visible');
+            
             closeVerifyModal();
             
             // Show success message
-            alert('¡Felicidades! Tu cuenta de estudiante ha sido verificada. Ahora tienes acceso al descuento estudiantil.');
+            alert('¡Felicidades! Tu cuenta de estudiante ha sido verificada. Ahora tienes acceso a:\n\n✓ Playlists Exclusivas de Concentración\n✓ Panel de Sonidos de Ambientación\n✓ Descuento estudiantil especial');
         }
 
         // Close modal on overlay click
@@ -1437,6 +1698,78 @@
                 closeVerifyModal();
             }
         });
+
+        // Exclusive Playlist Functions
+        function playExclusivePlaylist(type) {
+            const exclusiveSongs = {
+                lofi: [
+                    { id: 101, title: "Study Lo-Fi 1", artist: "Beats Lab", duration: "3:30", category: "estudiar", emoji: "🎧", genre: "electronic" },
+                    { id: 102, title: "Chill Hop Exam", artist: "Focus Music", duration: "4:15", category: "estudiar", emoji: "📚", genre: "electronic" },
+                    { id: 103, title: "Concentration Beats", artist: "Study Vibes", duration: "5:00", category: "estudiar", emoji: "🧠", genre: "electronic" }
+                ],
+                binaural: [
+                    { id: 201, title: "Alpha Waves Focus", artist: "Brain Lab", duration: "10:00", category: "estudiar", emoji: "🧠", genre: "clasica" },
+                    { id: 202, title: "Beta Study Waves", artist: "Mind Science", duration: "8:30", category: "estudiar", emoji: "⚡", genre: "clasica" },
+                    { id: 203, title: "Theta Relax", artist: "Frequency Lab", duration: "12:00", category: "relax", emoji: "🌊", genre: "clasica" }
+                ],
+                whitenoise: [
+                    { id: 301, title: "Pure White Noise", artist: "Sound Lab", duration: "15:00", category: "estudiar", emoji: "🌊", genre: "clasica" },
+                    { id: 302, title: "Pink Noise Focus", artist: "Audio Science", duration: "12:00", category: "estudiar", emoji: "🔊", genre: "clasica" },
+                    { id: 303, title: "Brown Noise Deep", artist: "Frequency Pro", duration: "10:00", category: "relax", emoji: "🎵", genre: "clasica" }
+                ],
+                nature: [
+                    { id: 401, title: "Forest Ambience", artist: "Nature Sounds", duration: "20:00", category: "relax", emoji: "🌲", genre: "clasica" },
+                    { id: 402, title: "Ocean Waves Calm", artist: "Sea Lab", duration: "15:00", category: "relax", emoji: "🌊", genre: "clasica" },
+                    { id: 403, title: "Bird Songs Morning", artist: "Wild Sounds", duration: "18:00", category: "relax", emoji: "🐦", genre: "clasica" }
+                ]
+            };
+
+            const selectedSongs = exclusiveSongs[type] || [];
+            filteredSongs = selectedSongs;
+            currentSongIndex = 0;
+            
+            categoryBadge.textContent = type.charAt(0).toUpperCase() + type.slice(1) + ' (Exclusivo)';
+            categoryBadge.classList.remove('hidden');
+            sectionTitle.textContent = 'Playlist Exclusiva: ' + type.charAt(0).toUpperCase() + type.slice(1);
+            
+            renderSongs(filteredSongs);
+            
+            // Hide playlists and pomodoro temporarily
+            document.getElementById('playlists').style.display = 'none';
+            document.getElementById('pomodoro-section').style.display = 'none';
+        }
+
+        // Ambient Sound Functions
+        function toggleAmbientSound(type) {
+            const audioElements = {
+                rain: document.getElementById('rain-audio'),
+                library: document.getElementById('library-audio'),
+                cafe: document.getElementById('cafe-audio'),
+                fire: document.getElementById('fire-audio')
+            };
+
+            const buttonElement = document.getElementById(type + '-button');
+            const statusElement = buttonElement.querySelector('.ambient-button-status');
+
+            if (activeAmbientSounds[type]) {
+                // Turn off
+                audioElements[type].pause();
+                audioElements[type].currentTime = 0;
+                activeAmbientSounds[type] = false;
+                buttonElement.classList.remove('active');
+                statusElement.textContent = 'Desactivado';
+            } else {
+                // Turn on
+                audioElements[type].volume = 0.3; // Set reasonable volume
+                audioElements[type].play().catch(e => {
+                    console.log('Audio play failed:', e);
+                    alert('No se pudo reproducir el sonido ambiental. Esto puede ser debido a restricciones del navegador.');
+                });
+                activeAmbientSounds[type] = true;
+                buttonElement.classList.add('active');
+                statusElement.textContent = 'Activado';
+            }
+        }
 
         // Initialize on load
         init();
