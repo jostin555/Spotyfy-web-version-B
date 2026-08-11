@@ -880,6 +880,16 @@
             color: #666666;
         }
 
+        #search-results {
+            margin-top: 24px;
+        }
+
+        #search-results h3 {
+            color: #b3b3b3;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
         .genre-cards {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -1127,11 +1137,17 @@
                     </svg>
                     Inicio
                 </a>
+                <a class="nav-item" onclick="showSection('explore')">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    Explorar
+                </a>
                 <a class="nav-item" onclick="showSection('search')">
                     <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28zm-7.407 9.279c0-4.006 3.302-7.28 7.407-7.28s7.407 3.274 7.407 7.28-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.28z"/>
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                     </svg>
-                    Buscar
+                    Buscador
                 </a>
                 <a class="nav-item" onclick="showSection('library')">
                     <svg viewBox="0 0 24 24" fill="currentColor">
@@ -1143,13 +1159,13 @@
             <div class="divider"></div>
             <div class="library-section">
                 <div class="library-title">Tus listas</div>
-                <a class="nav-item" onclick="filterByCategory('estudiar')">
+                <a class="nav-item" onclick="filterByCategory('estudiar'); handleMobileNavigation()">
                     <span>📚</span> Estudiar
                 </a>
-                <a class="nav-item" onclick="filterByCategory('ejercicio')">
+                <a class="nav-item" onclick="filterByCategory('ejercicio'); handleMobileNavigation()">
                     <span>💪</span> Ejercicio
                 </a>
-                <a class="nav-item" onclick="filterByCategory('relax')">
+                <a class="nav-item" onclick="filterByCategory('relax'); handleMobileNavigation()">
                     <span>🧘</span> Relax
                 </a>
             </div>
@@ -1199,22 +1215,22 @@
                 </div>
                 <div class="exclusive-subtitle">Contenido premium disponible solo para estudiantes verificados</div>
                 <div class="exclusive-playlists">
-                    <div class="exclusive-card" onclick="playExclusivePlaylist('lofi')">
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('lofi'); handleMobileNavigation()">
                         <div class="exclusive-card-emoji">📚</div>
                         <div class="exclusive-card-title">Lo-Fi para Exámenes</div>
                         <div class="exclusive-card-description">Beats relajantes para sesiones de estudio intensas</div>
                     </div>
-                    <div class="exclusive-card" onclick="playExclusivePlaylist('binaural')">
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('binaural'); handleMobileNavigation()">
                         <div class="exclusive-card-emoji">🧠</div>
                         <div class="exclusive-card-title">Frecuencias Binaurales</div>
                         <div class="exclusive-card-description">Ondas alfa para mejorar la concentración</div>
                     </div>
-                    <div class="exclusive-card" onclick="playExclusivePlaylist('whitenoise')">
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('whitenoise'); handleMobileNavigation()">
                         <div class="exclusive-card-emoji">🌊</div>
                         <div class="exclusive-card-title">Ruido Blanco</div>
                         <div class="exclusive-card-description">Sonido neutral para bloquear distracciones</div>
                     </div>
-                    <div class="exclusive-card" onclick="playExclusivePlaylist('nature')">
+                    <div class="exclusive-card" onclick="playExclusivePlaylist('nature'); handleMobileNavigation()">
                         <div class="exclusive-card-emoji">🌲</div>
                         <div class="exclusive-card-title">Sonidos Naturaleza</div>
                         <div class="exclusive-card-description">Ambiente natural para relajación profunda</div>
@@ -1374,18 +1390,18 @@
         ];
 
         const songs = [
-            { id: 1, title: "Lofi Study Beats", artist: "Chill Hopper", duration: "3:45", category: "estudiar", emoji: "🎧", genre: "electronic" },
-            { id: 2, title: "Workout Energy", artist: "Power Gym", duration: "4:12", category: "ejercicio", emoji: "🔥", genre: "rock" },
-            { id: 3, title: "Ocean Waves", artist: "Nature Sounds", duration: "5:30", category: "relax", emoji: "🌊", genre: "clasica" },
-            { id: 4, title: "Deep Focus", artist: "Ambient Mind", duration: "6:15", category: "estudiar", emoji: "🧠", genre: "electronic" },
-            { id: 5, title: "HIIT Party", artist: "Fitness Pro", duration: "3:30", category: "ejercicio", emoji: "⚡", genre: "hiphop" },
-            { id: 6, title: "Rainy Day", artist: "Sleep Sounds", duration: "8:00", category: "relax", emoji: "🌧️", genre: "jazz" },
-            { id: 7, title: "Mathematics Mode", artist: "Study Genius", duration: "4:45", category: "estudiar", emoji: "📐", genre: "clasica" },
-            { id: 8, title: "Running Fast", artist: "Track Stars", duration: "3:55", category: "ejercicio", emoji: "🏆", genre: "rock" },
-            { id: 9, title: "Zen Garden", artist: "Peaceful Mind", duration: "7:20", category: "relax", emoji: "🎋", genre: "clasica" },
-            { id: 10, title: "Pop Anthems", artist: "Chart Toppers", duration: "3:20", category: "estudiar", emoji: "🎤", genre: "pop" },
-            { id: 11, title: "Jazz Cafe", artist: "Smooth Trio", duration: "5:45", category: "relax", emoji: "🎷", genre: "jazz" },
-            { id: 12, title: "Electronic Pulse", artist: "DJ Future", duration: "4:30", category: "ejercicio", emoji: "🎹", genre: "electronic" }
+            { id: 1, title: "Lofi Study Beats", artist: "Chill Hopper", duration: "3:45", category: "estudiar", emoji: "🎧", genre: "electronic", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+            { id: 2, title: "Workout Energy", artist: "Power Gym", duration: "4:12", category: "ejercicio", emoji: "🔥", genre: "rock", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+            { id: 3, title: "Ocean Waves", artist: "Nature Sounds", duration: "5:30", category: "relax", emoji: "🌊", genre: "clasica", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+            { id: 4, title: "Deep Focus", artist: "Ambient Mind", duration: "6:15", category: "estudiar", emoji: "🧠", genre: "electronic", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+            { id: 5, title: "HIIT Party", artist: "Fitness Pro", duration: "3:30", category: "ejercicio", emoji: "⚡", genre: "hiphop", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
+            { id: 6, title: "Rainy Day", artist: "Sleep Sounds", duration: "8:00", category: "relax", emoji: "🌧️", genre: "jazz", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
+            { id: 7, title: "Mathematics Mode", artist: "Study Genius", duration: "4:45", category: "estudiar", emoji: "📐", genre: "clasica", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
+            { id: 8, title: "Running Fast", artist: "Track Stars", duration: "3:55", category: "ejercicio", emoji: "🏆", genre: "rock", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
+            { id: 9, title: "Zen Garden", artist: "Peaceful Mind", duration: "7:20", category: "relax", emoji: "🎋", genre: "clasica", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+            { id: 10, title: "Pop Anthems", artist: "Chart Toppers", duration: "3:20", category: "estudiar", emoji: "🎤", genre: "pop", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" },
+            { id: 11, title: "Jazz Cafe", artist: "Smooth Trio", duration: "5:45", category: "relax", emoji: "🎷", genre: "jazz", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
+            { id: 12, title: "Electronic Pulse", artist: "DJ Future", duration: "4:30", category: "ejercicio", emoji: "🎹", genre: "electronic", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" }
         ];
 
         // Free MP3 sample URL
@@ -1496,6 +1512,11 @@
                 document.getElementById('current-song-image').textContent = song.emoji;
                 
                 updatePlayerFavoriteButton();
+                
+                // Use song-specific audio URL
+                if (song.audioUrl) {
+                    audioPlayer.src = song.audioUrl;
+                }
                 
                 audioPlayer.currentTime = 0;
                 audioPlayer.play();
@@ -1631,89 +1652,152 @@
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             event.target.closest('.nav-item').classList.add('active');
             
+            // Clean main content completely
+            cleanMainContent();
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
             if (section === 'home') {
-                currentCategory = null;
-                filteredSongs = [...songs];
-                categoryBadge.classList.add('hidden');
-                sectionTitle.textContent = 'Inicio';
-                document.getElementById('playlists').style.display = 'grid';
-                document.getElementById('pomodoro-section').style.display = 'flex';
-                
-                // Show exclusive sections if verified
-                if (isStudentVerified) {
-                    document.getElementById('exclusive-section').classList.add('visible');
-                    document.getElementById('ambient-panel').classList.add('visible');
-                }
-                
-                document.querySelector('.section-title').style.display = 'block';
-                renderSongs(filteredSongs);
+                showHomeSection();
+            } else if (section === 'explore') {
+                showExploreSection();
             } else if (section === 'search') {
-                sectionTitle.textContent = 'Buscar';
                 showSearchSection();
             } else if (section === 'library') {
-                sectionTitle.textContent = 'Tu biblioteca';
                 showLibrarySection();
             }
         }
 
-        // Show Search Section
-        function showSearchSection() {
-            document.getElementById('playlists').style.display = 'none';
-            document.getElementById('pomodoro-section').style.display = 'none';
-            document.querySelector('.section-title').style.display = 'none';
-            
+        // Clean main content completely
+        function cleanMainContent() {
             const mainContent = document.getElementById('main-content');
             
-            // Remove existing search content if any
+            // Remove all dynamic content
             const existingSearch = document.getElementById('search-content');
             if (existingSearch) existingSearch.remove();
             
-            const searchContent = document.createElement('div');
-            searchContent.id = 'search-content';
-            searchContent.innerHTML = `
-                <div class="search-container">
-                    <input type="text" class="search-input" placeholder="¿Qué quieres escuchar?" oninput="handleSearch(this.value)">
-                </div>
-                <h2 class="section-title" style="display: block;">Explorar por género</h2>
+            const existingExplore = document.getElementById('explore-content');
+            if (existingExplore) existingExplore.remove();
+            
+            // Reset displays
+            document.getElementById('playlists').style.display = 'none';
+            document.getElementById('pomodoro-section').style.display = 'none';
+            document.getElementById('exclusive-section').classList.remove('visible');
+            document.getElementById('ambient-panel').classList.remove('visible');
+            document.getElementById('songs').innerHTML = '';
+            categoryBadge.classList.add('hidden');
+            
+            // Hide all section titles
+            const allTitles = mainContent.querySelectorAll('.section-title');
+            allTitles.forEach(title => title.style.display = 'none');
+        }
+
+        // Show Home Section
+        function showHomeSection() {
+            currentCategory = null;
+            filteredSongs = [...songs];
+            categoryBadge.classList.add('hidden');
+            sectionTitle.textContent = 'Inicio';
+            sectionTitle.style.display = 'block';
+            
+            document.getElementById('playlists').style.display = 'grid';
+            document.getElementById('pomodoro-section').style.display = 'flex';
+            
+            // Show exclusive sections if verified
+            if (isStudentVerified) {
+                document.getElementById('exclusive-section').classList.add('visible');
+                document.getElementById('ambient-panel').classList.add('visible');
+            }
+            
+            renderSongs(filteredSongs);
+        }
+
+        // Show Explore Section
+        function showExploreSection() {
+            sectionTitle.textContent = 'Explorar';
+            sectionTitle.style.display = 'block';
+            
+            const mainContent = document.getElementById('main-content');
+            
+            const exploreContent = document.createElement('div');
+            exploreContent.id = 'explore-content';
+            exploreContent.innerHTML = `
+                <h2 class="section-title" style="display: block; margin-top: 20px;">Explorar por género</h2>
                 <div class="genre-cards">
-                    <div class="genre-card genre-rock" onclick="filterByGenre('rock')">
+                    <div class="genre-card genre-rock" onclick="showGenreSongs('rock')">
                         <div class="genre-card-title">Rock</div>
                     </div>
-                    <div class="genre-card genre-clasica" onclick="filterByGenre('clasica')">
+                    <div class="genre-card genre-clasica" onclick="showGenreSongs('clasica')">
                         <div class="genre-card-title">Clásica</div>
                     </div>
-                    <div class="genre-card genre-pop" onclick="filterByGenre('pop')">
+                    <div class="genre-card genre-pop" onclick="showGenreSongs('pop')">
                         <div class="genre-card-title">Pop</div>
                     </div>
-                    <div class="genre-card genre-jazz" onclick="filterByGenre('jazz')">
+                    <div class="genre-card genre-jazz" onclick="showGenreSongs('jazz')">
                         <div class="genre-card-title">Jazz</div>
                     </div>
-                    <div class="genre-card genre-electronic" onclick="filterByGenre('electronic')">
+                    <div class="genre-card genre-electronic" onclick="showGenreSongs('electronic')">
                         <div class="genre-card-title">Electronic</div>
                     </div>
-                    <div class="genre-card genre-hiphop" onclick="filterByGenre('hiphop')">
+                    <div class="genre-card genre-hiphop" onclick="showGenreSongs('hiphop')">
                         <div class="genre-card-title">Hip-Hop</div>
                     </div>
                 </div>
             `;
             
+            mainContent.insertBefore(exploreContent, document.getElementById('category-badge'));
+        }
+
+        // Show Genre Songs
+        function showGenreSongs(genre) {
+            cleanMainContent();
+            
+            const genreSongs = songs.filter(song => song.genre === genre);
+            filteredSongs = genreSongs;
+            currentCategory = null;
+            
+            categoryBadge.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
+            categoryBadge.classList.remove('hidden');
+            sectionTitle.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
+            sectionTitle.style.display = 'block';
+            
+            currentSongIndex = 0;
+            renderSongs(genreSongs);
+        }
+
+        // Show Search Section
+        function showSearchSection() {
+            sectionTitle.textContent = 'Buscador';
+            sectionTitle.style.display = 'block';
+            
+            const mainContent = document.getElementById('main-content');
+            
+            const searchContent = document.createElement('div');
+            searchContent.id = 'search-content';
+            searchContent.innerHTML = `
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input-field" placeholder="¿Qué quieres escuchar?" oninput="handleSearch(this.value)">
+                </div>
+                <div id="search-results"></div>
+            `;
+            
             mainContent.insertBefore(searchContent, document.getElementById('category-badge'));
-            songsContainer.innerHTML = '';
-            categoryBadge.classList.add('hidden');
         }
 
         // Show Library Section
         function showLibrarySection() {
-            document.getElementById('playlists').style.display = 'none';
-            document.getElementById('pomodoro-section').style.display = 'none';
-            document.querySelector('.section-title').style.display = 'none';
-            
-            // Remove search content if exists
-            const existingSearch = document.getElementById('search-content');
-            if (existingSearch) existingSearch.remove();
+            cleanMainContent();
             
             categoryBadge.textContent = 'Mis Favoritos';
             categoryBadge.classList.remove('hidden');
+            sectionTitle.textContent = 'Tu biblioteca';
+            sectionTitle.style.display = 'block';
             
             const favoriteSongsList = songs.filter(song => favoriteSongs.has(song.id));
             filteredSongs = favoriteSongsList;
@@ -1721,10 +1805,12 @@
             renderSongs(favoriteSongsList);
         }
 
-        // Handle Search
+        // Handle Search with real-time suggestions
         function handleSearch(query) {
+            const searchResults = document.getElementById('search-results');
+            
             if (query.trim() === '') {
-                songsContainer.innerHTML = '';
+                searchResults.innerHTML = '';
                 return;
             }
             
@@ -1733,29 +1819,33 @@
                 song.artist.toLowerCase().includes(query.toLowerCase())
             );
             
-            filteredSongs = filtered;
-            currentSongIndex = 0;
-            renderSongs(filtered);
-        }
-
-        // Filter by Genre
-        function filterByGenre(genre) {
-            const genreSongs = songs.filter(song => song.genre === genre);
-            filteredSongs = genreSongs;
-            currentCategory = null;
-            categoryBadge.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
-            categoryBadge.classList.remove('hidden');
-            sectionTitle.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
-            currentSongIndex = 0;
-            renderSongs(genreSongs);
+            if (filtered.length === 0) {
+                searchResults.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #b3b3b3;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+                        <div>No se encontraron resultados para "${query}"</div>
+                    </div>
+                `;
+                return;
+            }
             
-            // Remove search content
-            const existingSearch = document.getElementById('search-content');
-            if (existingSearch) existingSearch.remove();
-            
-            document.getElementById('playlists').style.display = 'grid';
-            document.getElementById('pomodoro-section').style.display = 'flex';
-            document.querySelector('.section-title').style.display = 'block';
+            searchResults.innerHTML = `
+                <div style="margin-top: 24px;">
+                    <h3 style="color: #b3b3b3; margin-bottom: 16px; font-size: 14px;">Resultados mejor coincidencia</h3>
+                    <div class="songs-list">
+                        ${filtered.map((song, index) => `
+                            <div class="song-item" onclick="playSong(${song.id})">
+                                <div class="song-number">${index + 1}</div>
+                                <div class="song-info">
+                                    <div class="song-title">${song.title}</div>
+                                    <div class="song-artist">${song.artist}</div>
+                                </div>
+                                <div class="song-duration">${song.duration}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
         }
 
         // Pomodoro Timer Functions
@@ -1956,6 +2046,14 @@
         function closeSidebar() {
             document.querySelector('.sidebar').classList.remove('active');
             document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        // Enhanced mobile navigation
+        function handleMobileNavigation() {
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+                window.scrollTo(0, 0);
+            }
         }
 
         // Initialize on load
