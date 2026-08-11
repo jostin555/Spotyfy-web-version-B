@@ -1656,8 +1656,13 @@
             });
         }
 
+        function findSongById(songId) {
+            return songs.find(song => song.id === songId)
+                || Object.values(exclusiveSongs).flat().find(song => song.id === songId);
+        }
+
         function songsFromIds(songIds) {
-            return songIds.map(id => songs.find(song => song.id === id)).filter(Boolean);
+            return songIds.map(id => findSongById(id)).filter(Boolean);
         }
 
         function showSongCollection(title, badge, collection) {
@@ -1694,7 +1699,7 @@
         // Add to playlist modal
         function openAddToPlaylistModal(songId) {
             songPendingPlaylist = songId;
-            const song = songs.find(item => item.id === songId);
+            const song = findSongById(songId);
             document.getElementById('add-to-playlist-song').textContent = song ? `${song.title} · ${song.artist}` : '';
             document.getElementById('new-playlist-name').value = '';
             document.getElementById('new-playlist-error').classList.add('hidden');
@@ -1804,7 +1809,7 @@
         // Play song
         function playSong(songId) {
             // Search in both original songs and filtered songs (includes exclusive playlists)
-            const song = filteredSongs.find(s => s.id === songId) || songs.find(s => s.id === songId);
+            const song = filteredSongs.find(s => s.id === songId) || findSongById(songId);
             if (song) {
                 currentSong = song;
                 currentSongIndex = filteredSongs.findIndex(s => s.id === songId);
@@ -1951,9 +1956,11 @@
         }
 
         // Show section
-        function showSection(section) {
+        function showSection(section, sourceEvent) {
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            event.target.closest('.nav-item').classList.add('active');
+            const triggeredEvent = sourceEvent || window.event;
+            const activeItem = triggeredEvent && triggeredEvent.target ? triggeredEvent.target.closest('.nav-item') : null;
+            if (activeItem) activeItem.classList.add('active');
             
             // Clean main content completely
             cleanMainContent();
@@ -2274,29 +2281,31 @@
         });
 
         // Exclusive Playlist Functions
+        // Exclusive playlists catalog (kept out of the main song list, but resolvable by id)
+        const exclusiveSongs = {
+            lofi: [
+                { id: 101, title: "Study Lo-Fi 1", artist: "Beats Lab", duration: "3:30", category: "estudiar", emoji: "🎧", genre: "electronic" },
+                { id: 102, title: "Chill Hop Exam", artist: "Focus Music", duration: "4:15", category: "estudiar", emoji: "📚", genre: "electronic" },
+                { id: 103, title: "Concentration Beats", artist: "Study Vibes", duration: "5:00", category: "estudiar", emoji: "🧠", genre: "electronic" }
+            ],
+            binaural: [
+                { id: 201, title: "Alpha Waves Focus", artist: "Brain Lab", duration: "10:00", category: "estudiar", emoji: "🧠", genre: "clasica" },
+                { id: 202, title: "Beta Study Waves", artist: "Mind Science", duration: "8:30", category: "estudiar", emoji: "⚡", genre: "clasica" },
+                { id: 203, title: "Theta Relax", artist: "Frequency Lab", duration: "12:00", category: "relax", emoji: "🌊", genre: "clasica" }
+            ],
+            whitenoise: [
+                { id: 301, title: "Pure White Noise", artist: "Sound Lab", duration: "15:00", category: "estudiar", emoji: "🌊", genre: "clasica" },
+                { id: 302, title: "Pink Noise Focus", artist: "Audio Science", duration: "12:00", category: "estudiar", emoji: "🔊", genre: "clasica" },
+                { id: 303, title: "Brown Noise Deep", artist: "Frequency Pro", duration: "10:00", category: "relax", emoji: "🎵", genre: "clasica" }
+            ],
+            nature: [
+                { id: 401, title: "Forest Ambience", artist: "Nature Sounds", duration: "20:00", category: "relax", emoji: "🌲", genre: "clasica" },
+                { id: 402, title: "Ocean Waves Calm", artist: "Sea Lab", duration: "15:00", category: "relax", emoji: "🌊", genre: "clasica" },
+                { id: 403, title: "Bird Songs Morning", artist: "Wild Sounds", duration: "18:00", category: "relax", emoji: "🐦", genre: "clasica" }
+            ]
+        };
+
         function playExclusivePlaylist(type) {
-            const exclusiveSongs = {
-                lofi: [
-                    { id: 101, title: "Study Lo-Fi 1", artist: "Beats Lab", duration: "3:30", category: "estudiar", emoji: "🎧", genre: "electronic" },
-                    { id: 102, title: "Chill Hop Exam", artist: "Focus Music", duration: "4:15", category: "estudiar", emoji: "📚", genre: "electronic" },
-                    { id: 103, title: "Concentration Beats", artist: "Study Vibes", duration: "5:00", category: "estudiar", emoji: "🧠", genre: "electronic" }
-                ],
-                binaural: [
-                    { id: 201, title: "Alpha Waves Focus", artist: "Brain Lab", duration: "10:00", category: "estudiar", emoji: "🧠", genre: "clasica" },
-                    { id: 202, title: "Beta Study Waves", artist: "Mind Science", duration: "8:30", category: "estudiar", emoji: "⚡", genre: "clasica" },
-                    { id: 203, title: "Theta Relax", artist: "Frequency Lab", duration: "12:00", category: "relax", emoji: "🌊", genre: "clasica" }
-                ],
-                whitenoise: [
-                    { id: 301, title: "Pure White Noise", artist: "Sound Lab", duration: "15:00", category: "estudiar", emoji: "🌊", genre: "clasica" },
-                    { id: 302, title: "Pink Noise Focus", artist: "Audio Science", duration: "12:00", category: "estudiar", emoji: "🔊", genre: "clasica" },
-                    { id: 303, title: "Brown Noise Deep", artist: "Frequency Pro", duration: "10:00", category: "relax", emoji: "🎵", genre: "clasica" }
-                ],
-                nature: [
-                    { id: 401, title: "Forest Ambience", artist: "Nature Sounds", duration: "20:00", category: "relax", emoji: "🌲", genre: "clasica" },
-                    { id: 402, title: "Ocean Waves Calm", artist: "Sea Lab", duration: "15:00", category: "relax", emoji: "🌊", genre: "clasica" },
-                    { id: 403, title: "Bird Songs Morning", artist: "Wild Sounds", duration: "18:00", category: "relax", emoji: "🐦", genre: "clasica" }
-                ]
-            };
 
             const selectedSongs = exclusiveSongs[type] || [];
             filteredSongs = selectedSongs;
